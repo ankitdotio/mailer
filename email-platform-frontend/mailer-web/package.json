@@ -1,0 +1,58 @@
+{
+  "name": "mailer-web",
+  "version": "0.1.0",
+  "private": true,
+
+  "description": "Mailer: marketing website, customer product, recipient pages and admin console in one Next.js app",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "tsc --noEmit && eslint . && vitest run"
+  },
+  "dependencies": {
+    "@radix-ui/number": "^1.1.0",
+    "@radix-ui/primitive": "^1.1.1",
+    "@radix-ui/react-checkbox": "^1",
+    "@radix-ui/react-collection": "^1.1.0",
+    "@radix-ui/react-compose-refs": "^1.1.1",
+    "@radix-ui/react-context": "^1.1.1",
+    "@radix-ui/react-dialog": "^1",
+    "@radix-ui/react-direction": "^1.1.0",
+    "@radix-ui/react-dismissable-layer": "^1.1.1",
+    "@radix-ui/react-dropdown-menu": "^2",
+    "@radix-ui/react-id": "^1.1.0",
+    "@radix-ui/react-presence": "^1.1.1",
+    "@radix-ui/react-primitive": "^2.0.0",
+    "@radix-ui/react-radio-group": "^1",
+    "@radix-ui/react-roving-focus": "^1.1.0",
+    "@radix-ui/react-select": "^2",
+    "@radix-ui/react-switch": "^1",
+    "@radix-ui/react-tabs": "^1",
+    "@radix-ui/react-tooltip": "^1",
+    "@radix-ui/react-use-controllable-state": "^1.1.0",
+    "@radix-ui/react-use-size": "^1.1.0",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.87.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9",
+    "vite": "^8.4.1",
+    "vitest": "^3.2.7"
+  }
+}

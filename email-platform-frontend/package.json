@@ -1,0 +1,14 @@
+{
+  "name": "mailer-frontend",
+  "private": true,
+  "description": "Unified Mailer website, customer app, recipient pages, and admin console",
+  "scripts": {
+    "dev": "npm --prefix mailer-web run dev",
+    "build": "npm --prefix mailer-web run build",
+    "start": "npm --prefix mailer-web run start",
+    "lint": "npm --prefix mailer-web run lint",
+    "check": "npm --prefix mailer-web run check",
+    "typecheck": "npm --prefix mailer-web run typecheck",
+    "test": "npm --prefix mailer-web run test"
+  }
+}

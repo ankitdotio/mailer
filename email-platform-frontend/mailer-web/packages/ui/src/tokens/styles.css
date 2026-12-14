@@ -1,0 +1,433 @@
+/*
+ * Mailer design tokens
+ * ------------------------------------------------------------------
+ * Layer 1 — raw palette (never used directly in components)
+ * Layer 2 — semantic roles (light + dark), consumed through Tailwind
+ * Import after `@import "tailwindcss";` in the app stylesheet.
+ */
+
+/* ---------- Layer 1: palette ---------- */
+:root {
+  /* Neutral — cool slate, tuned around #111827 / #F8FAFC / #E5E7EB */
+  --p-gray-0: #ffffff;
+  --p-gray-25: #fbfcfd;
+  --p-gray-50: #f8fafc;
+  --p-gray-100: #f1f4f8;
+  --p-gray-150: #eaeef3;
+  --p-gray-200: #e5e7eb;
+  --p-gray-300: #d2d6dc;
+  --p-gray-400: #9aa1ad;
+  --p-gray-500: #6b7280;
+  --p-gray-600: #4b5563;
+  --p-gray-700: #374151;
+  --p-gray-800: #1f2937;
+  --p-gray-850: #161d2a;
+  --p-gray-900: #111827;
+  --p-gray-950: #0b0f19;
+
+  /* Primary — indigo */
+  --p-indigo-50: #eef2ff;
+  --p-indigo-100: #e0e7ff;
+  --p-indigo-200: #c7d2fe;
+  --p-indigo-300: #a5b4fc;
+  --p-indigo-400: #818cf8;
+  --p-indigo-500: #6366f1;
+  --p-indigo-600: #4f46e5;
+  --p-indigo-700: #4338ca;
+  --p-indigo-800: #3730a3;
+  --p-indigo-900: #312e81;
+
+  /* Secondary — violet, for highlights, gradients and data viz */
+  --p-violet-50: #f5f3ff;
+  --p-violet-100: #ede9fe;
+  --p-violet-500: #8b5cf6;
+  --p-violet-600: #7c3aed;
+  --p-violet-700: #6d28d9;
+
+  /* Status */
+  --p-teal-50: #f0fdfa;
+  --p-teal-100: #ccfbf1;
+  --p-teal-600: #0d9488;
+  --p-teal-700: #0f766e;
+  --p-amber-50: #fffbeb;
+  --p-amber-100: #fef3c7;
+  --p-amber-500: #f59e0b;
+  --p-amber-600: #d97706;
+  --p-amber-700: #b45309;
+  --p-red-50: #fef2f2;
+  --p-red-100: #fee2e2;
+  --p-red-600: #dc2626;
+  --p-red-700: #b91c1c;
+  --p-sky-50: #f0f9ff;
+  --p-sky-100: #e0f2fe;
+  --p-sky-600: #0284c7;
+  --p-sky-700: #0369a1;
+}
+
+/* ---------- Layer 2: semantic roles (light) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces: canvas < surface < raised; inset for wells */
+  --bg-canvas: var(--p-gray-50);
+  --bg-surface: var(--p-gray-0);
+  --bg-raised: var(--p-gray-0);
+  --bg-subtle: var(--p-gray-100);
+  --bg-muted: var(--p-gray-150);
+  --bg-inset: var(--p-gray-100);
+  --bg-hover: rgb(17 24 39 / 0.04);
+  --bg-active: rgb(17 24 39 / 0.07);
+  --bg-selected: var(--p-indigo-50);
+  --bg-inverse: var(--p-gray-900);
+  --bg-overlay: rgb(11 15 25 / 0.45);
+
+  /* Text */
+  --fg-default: var(--p-gray-900);
+  --fg-muted: var(--p-gray-600);
+  --fg-subtle: #5f6673; /* 4.9:1 on muted surfaces; gray-500 was 4.38:1 on subtle */
+  --fg-placeholder: var(--p-gray-500);
+  --fg-disabled: var(--p-gray-400);
+  --fg-inverse: var(--p-gray-0);
+  --fg-on-accent: #ffffff;
+
+  /* Borders */
+  --border-default: var(--p-gray-200);
+  --border-strong: var(--p-gray-300);
+  --border-subtle: var(--p-gray-150);
+  --border-focus: var(--p-indigo-600);
+
+  /* Accent (primary) */
+  --accent: var(--p-indigo-600);
+  --accent-hover: var(--p-indigo-700);
+  --accent-active: var(--p-indigo-800);
+  --accent-subtle: var(--p-indigo-100);
+  --accent-soft: var(--p-indigo-50);
+  --accent-fg: var(--p-indigo-700);
+  --accent-border: var(--p-indigo-200);
+
+  /* Secondary */
+  --secondary: var(--p-violet-600);
+  --secondary-soft: var(--p-violet-50);
+  --secondary-fg: var(--p-violet-700);
+
+  /* Status: solid for icons/fills, fg for text (AA on soft + surface), soft for backgrounds */
+  --success: var(--p-teal-700);
+  --success-fg: var(--p-teal-700);
+  --success-soft: var(--p-teal-50);
+  --success-border: var(--p-teal-100);
+  --warning: var(--p-amber-600);
+  --warning-fg: var(--p-amber-700);
+  --warning-soft: var(--p-amber-50);
+  --warning-border: var(--p-amber-100);
+  --danger: var(--p-red-600);
+  --danger-hover: var(--p-red-700);
+  --danger-fg: var(--p-red-700);
+  --danger-soft: var(--p-red-50);
+  --danger-border: var(--p-red-100);
+  --info: var(--p-sky-600);
+  --info-fg: var(--p-sky-700);
+  --info-soft: var(--p-sky-50);
+  --info-border: var(--p-sky-100);
+
+  /* Sending providers — identity tints, always paired with a text label */
+  --provider-ses: #c2410c;
+  --provider-ses-soft: #fff4ed;
+  --provider-gmail: #c5221f;
+  --provider-gmail-soft: #fdf0ef;
+  --provider-microsoft: #0f6cbd;
+  --provider-microsoft-soft: #eef5fc;
+  --provider-zoho: #0a7e4d;
+  --provider-zoho-soft: #ecf8f2;
+
+  /* Data visualisation — categorical, ordered for adjacent contrast */
+  --chart-1: var(--p-indigo-600);
+  --chart-2: #0ea5a4;
+  --chart-3: #f59e0b;
+  --chart-4: #e11d74;
+  --chart-5: #7c3aed;
+  --chart-6: #64748b;
+  --chart-grid: var(--p-gray-150);
+  --chart-axis: var(--p-gray-400);
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgb(17 24 39 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(17 24 39 / 0.06), 0 1px 3px rgb(17 24 39 / 0.08);
+  --shadow-md: 0 2px 4px -1px rgb(17 24 39 / 0.06), 0 4px 10px -2px rgb(17 24 39 / 0.08);
+  --shadow-lg: 0 8px 16px -4px rgb(17 24 39 / 0.08), 0 16px 32px -8px rgb(17 24 39 / 0.12);
+  --shadow-xl: 0 12px 24px -6px rgb(17 24 39 / 0.1), 0 32px 64px -12px rgb(17 24 39 / 0.2);
+  --ring-focus: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);
+  --ring-danger: 0 0 0 3px rgb(220 38 38 / 0.18);
+  --ring-accent: 0 0 0 3px rgb(79 70 229 / 0.18);
+
+  /* Brand gradient (used sparingly: hero, empty-state art, primary metric) */
+  --gradient-brand: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #c026d3 100%);
+  --gradient-glow: radial-gradient(60% 60% at 50% 0%, rgb(79 70 229 / 0.12) 0%, rgb(79 70 229 / 0) 100%);
+}
+
+/* ---------- Layer 2: semantic roles (dark) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: var(--p-gray-950);
+  --bg-surface: #0f1420;
+  --bg-raised: #151b29;
+  --bg-subtle: #161d2a;
+  --bg-muted: #1d2534;
+  --bg-inset: #0b0f19;
+  --bg-hover: rgb(255 255 255 / 0.05);
+  --bg-active: rgb(255 255 255 / 0.08);
+  --bg-selected: rgb(99 102 241 / 0.16);
+  --bg-inverse: var(--p-gray-50);
+  --bg-overlay: rgb(0 0 0 / 0.6);
+
+  --fg-default: #e8ebf1;
+  --fg-muted: #a3abb9;
+  --fg-subtle: #8a93a3;
+  --fg-placeholder: #7f8898; /* 4.7:1 on raised surfaces (WCAG AA) */
+  --fg-disabled: #565e6e;
+  --fg-inverse: var(--p-gray-900);
+
+  --border-default: #232b3a;
+  --border-strong: #303a4c;
+  --border-subtle: #1b2230;
+  --border-focus: var(--p-indigo-400);
+
+  --accent: #585bef; /* white text 5.05:1; indigo-500 was 4.47:1 */
+  --accent-hover: #4f52e8;
+  --accent-active: var(--p-indigo-300);
+  --accent-subtle: rgb(99 102 241 / 0.22);
+  --accent-soft: rgb(99 102 241 / 0.12);
+  --accent-fg: var(--p-indigo-300);
+  --accent-border: rgb(129 140 248 / 0.35);
+
+  --secondary: var(--p-violet-500);
+  --secondary-soft: rgb(139 92 246 / 0.14);
+  --secondary-fg: #c4b5fd;
+
+  --success: #2dd4bf;
+  --success-fg: #5eead4;
+  --success-soft: rgb(20 184 166 / 0.12);
+  --success-border: rgb(45 212 191 / 0.28);
+  --warning: #fbbf24;
+  --warning-fg: #fcd34d;
+  --warning-soft: rgb(245 158 11 / 0.12);
+  --warning-border: rgb(251 191 36 / 0.28);
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --danger-fg: #fca5a5;
+  --danger-soft: rgb(239 68 68 / 0.12);
+  --danger-border: rgb(248 113 113 / 0.3);
+  --info: #38bdf8;
+  --info-fg: #7dd3fc;
+  --info-soft: rgb(14 165 233 / 0.12);
+  --info-border: rgb(56 189 248 / 0.28);
+
+  --provider-ses: #fb923c;
+  --provider-ses-soft: rgb(251 146 60 / 0.12);
+  --provider-gmail: #f87171;
+  --provider-gmail-soft: rgb(248 113 113 / 0.12);
+  --provider-microsoft: #60a5fa;
+  --provider-microsoft-soft: rgb(96 165 250 / 0.12);
+  --provider-zoho: #34d399;
+  --provider-zoho-soft: rgb(52 211 153 / 0.12);
+
+  --chart-1: #818cf8;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
+  --chart-6: #94a3b8;
+  --chart-grid: #1f2736;
+  --chart-axis: #5b6577;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.03);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-lg: 0 12px 28px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.05);
+  --shadow-xl: 0 24px 56px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --ring-focus: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);
+  --gradient-glow: radial-gradient(60% 60% at 50% 0%, rgb(99 102 241 / 0.18) 0%, rgb(99 102 241 / 0) 100%);
+}
+
+/* ---------- Tailwind theme bridge ---------- */
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale: size / line-height / tracking. 14px is the app body size. */
+  --text-2xs: 0.6875rem;      /* 11 */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;         /* 12 */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;       /* 13 */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;      /* 14 — default UI text */
+  --text-base--line-height: 1.375rem;
+  --text-md: 1rem;            /* 16 */
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.125rem;        /* 18 */
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.25rem;         /* 20 */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;         /* 24 */
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;       /* 30 */
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;        /* 36 */
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;           /* 48 */
+  --text-5xl--line-height: 3.25rem;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  /* Elevation */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+  /* Colour roles → utilities like bg-surface, text-fg-muted, border-default */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-subtle: var(--bg-subtle);
+  --color-muted: var(--bg-muted);
+  --color-inset: var(--bg-inset);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-selected: var(--bg-selected);
+  --color-inverse: var(--bg-inverse);
+  --color-overlay: var(--bg-overlay);
+
+  --color-fg: var(--fg-default);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-placeholder: var(--fg-placeholder);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-fg-on-accent: var(--fg-on-accent);
+
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+  --color-line-subtle: var(--border-subtle);
+  --color-focus: var(--border-focus);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-border: var(--accent-border);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-fg: var(--secondary-fg);
+
+  --color-success: var(--success);
+  --color-success-fg: var(--success-fg);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-fg: var(--warning-fg);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-info: var(--info);
+  --color-info-fg: var(--info-fg);
+  --color-info-soft: var(--info-soft);
+  --color-info-border: var(--info-border);
+
+  --color-ses: var(--provider-ses);
+  --color-ses-soft: var(--provider-ses-soft);
+  --color-gmail: var(--provider-gmail);
+  --color-gmail-soft: var(--provider-gmail-soft);
+  --color-microsoft: var(--provider-microsoft);
+  --color-microsoft-soft: var(--provider-microsoft-soft);
+  --color-zoho: var(--provider-zoho);
+  --color-zoho-soft: var(--provider-zoho-soft);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+
+  --animate-fade-in: fade-in 160ms var(--ease-enter);
+  --animate-fade-out: fade-out 120ms var(--ease-exit);
+  --animate-pop-in: pop-in 180ms var(--ease-enter);
+  --animate-slide-in-right: slide-in-right 240ms var(--ease-enter);
+  --animate-slide-up: slide-up 200ms var(--ease-enter);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px) scale(0.98) } to { opacity: 1; transform: none } }
+@keyframes slide-in-right { from { transform: translateX(100%) } to { transform: none } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes shimmer { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    background: var(--bg-canvas);
+    color: var(--fg-default);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+  *, ::before, ::after { border-color: var(--border-default); }
+  ::selection { background: var(--accent-subtle); }
+  :focus-visible { outline: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Interaction-state variants ----------
+ * Components use these instead of plain hover:/active:/focus-visible: so the
+ * preview page (and tests) can force a state with data-force="hover|active|focus".
+ */
+@custom-variant is-hover (&:hover:not(:disabled):not([aria-disabled="true"]), &[data-force="hover"]);
+@custom-variant is-active (&:active:not(:disabled):not([aria-disabled="true"]), &[data-force="active"]);
+@custom-variant is-focus (&:focus-visible, &[data-force="focus"]);
+@custom-variant is-invalid (&[aria-invalid="true"]);
+@custom-variant group-is-focus (:where(.group):focus-within:has(:focus-visible) &, :where(.group)[data-force="focus"] &);

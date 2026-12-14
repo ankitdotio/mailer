@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "../packages/ui/src/tokens/styles.css";
+@source "../packages/ui/src";
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+}
+
+/* Scroll-reveal: progressive enhancement, content is fully visible where unsupported. */
+@keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes marquee-dash { to { stroke-dashoffset: -24; } }

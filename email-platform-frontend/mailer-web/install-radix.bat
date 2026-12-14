@@ -1,0 +1,36 @@
+@echo off
+echo Installing missing Radix UI dependencies...
+cd /d "%~dp0packages\ui"
+
+echo Installing @radix-ui/primitive...
+call npm install @radix-ui/primitive@1.1.1 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/number...
+call npm install @radix-ui/number@1.1.0 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-collection...
+call npm install @radix-ui/react-collection@1.1.0 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-compose-refs...
+call npm install @radix-ui/react-compose-refs@1.1.1 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-context...
+call npm install @radix-ui/react-context@1.1.1 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-direction...
+call npm install @radix-ui/react-direction@1.1.0 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-id...
+call npm install @radix-ui/react-id@1.1.0 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-primitive...
+call npm install @radix-ui/react-primitive@2.0.0 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-use-controllable-state...
+call npm install @radix-ui/react-use-controllable-state@1.1.0 --no-save --legacy-peer-deps
+
+echo Installing @radix-ui/react-use-size...
+call npm install @radix-ui/react-use-size@1.1.0 --no-save --legacy-peer-deps
+
+echo All dependencies installed!
+cd ..\..
