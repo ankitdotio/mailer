@@ -1,0 +1,237 @@
+openapi: 3.1.0
+info:
+  title: Email Platform API
+  version: 0.1.0
+  description: Multi-tenant email sending, domains, templates, contacts, campaigns, files and inbound email APIs.
+servers:
+  - url: http://localhost:4000/v1
+security:
+  - bearerAuth: []
+paths:
+  /auth/signup:
+    post:
+      security: []
+      summary: Create a user and workspace; sends an email verification code.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 12 }
+                fullName: { type: string }
+                workspaceName: { type: string }
+      responses:
+        '201': { description: User created; verification required }
+  /auth/verify-email:
+    post:
+      security: []
+      summary: Verify an email address using the one-time code.
+      responses:
+        '200': { description: Verified; returns access token and sets refresh cookie }
+  /auth/login:
+    post:
+      security: []
+      summary: Sign in.
+      responses:
+        '200': { description: Returns access token and sets refresh cookie }
+  /auth/refresh:
+    post:
+      security: []
+      summary: Rotate the refresh session cookie.
+      responses:
+        '200': { description: Refreshed access token }
+  /auth/logout:
+    post:
+      security: []
+      summary: Revoke the refresh session.
+      responses:
+        '204': { description: Logged out }
+  /auth/switch-workspace:
+    post:
+      summary: Issue an access token for another workspace membership.
+      responses:
+        '200': { description: New workspace-scoped access token }
+  /domains:
+    get:
+      summary: List sending domains.
+      responses:
+        '200': { description: Domain list }
+    post:
+      summary: Start SES domain identity verification.
+      responses:
+        '201': { description: DNS verification records }
+  /domains/{id}/refresh:
+    post:
+      summary: Refresh identity and DKIM verification from SES.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Updated verification state }
+  /emails:
+    post:
+      summary: Queue a transactional or marketing email.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [from, to]
+              properties:
+                from: { type: string, format: email }
+                to: { type: array, items: { type: string, format: email } }
+                subject: { type: string }
+                html: { type: string }
+                text: { type: string }
+                templateId: { type: string, format: uuid }
+                variables: { type: object }
+                attachments: { type: array, items: { type: string, format: uuid } }
+                category: { type: string, enum: [transactional, marketing] }
+      responses:
+        '202': { description: Queued email message }
+    get:
+      summary: List recent email messages.
+      responses:
+        '200': { description: Email log list }
+  /emails/{id}:
+    get:
+      summary: Get message details and event timeline.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Email detail }
+  /templates:
+    get:
+      summary: List templates.
+      responses:
+        '200': { description: Template list }
+    post:
+      summary: Create an HTML email template.
+      responses:
+        '201': { description: Template created }
+  /templates/{id}:
+    get:
+      summary: Get a template and version history.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Template detail }
+    put:
+      summary: Update a template and create a new version.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Template updated }
+  /files/upload-url:
+    post:
+      summary: Create a constrained S3 presigned POST for an attachment.
+      responses:
+        '201': { description: S3 upload URL and form fields }
+  /files/{id}/complete:
+    post:
+      summary: Verify uploaded object and enqueue malware scan.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '202': { description: Scan queued }
+  /contacts:
+    get:
+      summary: Search and paginate contacts.
+      responses:
+        '200': { description: Contact list }
+    post:
+      summary: Create or update a contact.
+      responses:
+        '201': { description: Contact upserted }
+  /contacts/imports:
+    post:
+      summary: Queue a CSV import after file scanning.
+      responses:
+        '202': { description: Import job queued }
+  /contact-lists:
+    get:
+      summary: List contact lists.
+      responses:
+        '200': { description: Contact lists }
+    post:
+      summary: Create a contact list.
+      responses:
+        '201': { description: List created }
+  /campaigns:
+    get:
+      summary: List campaigns.
+      responses:
+        '200': { description: Campaign list }
+    post:
+      summary: Create a campaign.
+      responses:
+        '201': { description: Campaign draft created }
+  /campaigns/{id}/send:
+    post:
+      summary: Schedule or enqueue a campaign.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '202': { description: Campaign scheduled or queued }
+  /webhooks:
+    get:
+      summary: List webhook endpoints.
+      responses:
+        '200': { description: Webhook list }
+    post:
+      summary: Register an HTTPS webhook endpoint.
+      responses:
+        '201': { description: Endpoint and one-time signing secret }
+  /usage:
+    get:
+      summary: Get current-period usage.
+      responses:
+        '200': { description: Usage summary }
+  /unsubscribe:
+    get:
+      security: []
+      summary: Show an unsubscribe confirmation page. Does not unsubscribe on GET.
+      parameters:
+        - in: query
+          name: token
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Confirmation page }
+    post:
+      security: []
+      summary: One-click or form unsubscribe.
+      responses:
+        '200': { description: Unsubscribed }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT or platform API key
