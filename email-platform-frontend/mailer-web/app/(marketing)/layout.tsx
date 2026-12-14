@@ -1,0 +1,14 @@
+import { SiteHeader } from "@/components/marketing/header";
+import { SiteFooter } from "@/components/marketing/footer";
+
+export default function MarketingLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="overflow-x-clip">
+        {children}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
